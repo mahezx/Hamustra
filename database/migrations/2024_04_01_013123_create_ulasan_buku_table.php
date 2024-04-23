@@ -17,7 +17,7 @@ return new class extends Migration
             $table->foreign('user_id')->references('id')->on('users');
             $table->unsignedBigInteger('buku_id');
             $table->foreign('buku_id')->references('id')->on('buku');
-            $table->text('ulasan');
+            $table->text('ulasan'); 
             $table->integer('rating');
             $table->boolean('is_enable')->default(true);
             $table->timestamps();
