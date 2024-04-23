@@ -19,7 +19,7 @@ return new class extends Migration
             $table->foreign('buku_id')->references('id')->on('buku');
             $table->date('tanggal_peminjaman');
             $table->date('tanggal_pengembalian');
-            $table->enum('status_peminjaman',['dipinjam','dikembalikan']);
+            $table->enum('status_peminjaman',['pending', 'allowed', 'rejected', 'cancelled', 'borrowed', 'returned', 'late', 'fine']);
             $table->string('kode_peminjaman')->unique();
             $table->integer('jumlah_buku');
             $table->text('keterangan_lainnya')->nullable();

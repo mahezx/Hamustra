@@ -17,8 +17,8 @@ return new class extends Migration
             $table->foreign('peminjaman_id')->references('id')->on('peminjaman');
             $table->unsignedBigInteger('user_id');
             $table->foreign('user_id')->references('id')->on('users');
-            $table->string('keterangan');
-            $table->integer('jumlah_data');
+            $table->enum('kategori_denda',['buku_hilang','buku_rusak','telat_pengembalian']);
+            $table->integer('total_denda');
             $table->integer('jumlah_dibayar')->default(0);
             $table->enum('status_denda', ['belum_lunas', 'lunas']);
             $table->boolean('is_enable')->default(true);
