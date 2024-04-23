@@ -243,98 +243,7 @@ if(jQuery('#chart-4').length){
     chart.render();
 }
 
-/*--------------Chart 5----------------*/
-var options = {
-    chart: {
-        height: 200,
-        type: 'line',
-        sparkline: {
-            enabled: true
-        },
-        stacked: false,
-    },
-    stroke: {
-        width: [2, 3],
-        curve: 'smooth',
-        dashArray: [0, 5]
-    },
-    plotOptions: {
-        bar: {
-            columnWidth: '50%'
-        }
-    },
-    colors: ['#00ca00', '#007bff'],
-    series: [{
-        name: 'Vine',
-        type: 'area',
-        data: [44, 55, 41, 67, 22, 43, 21, 41, 56, 27, 43]
-    }, {
-        name: 'Dribbble',
-        type: 'line',
-        data: [30, 25, 36, 30, 45, 35, 64, 52, 59, 36, 39]
-    }],
-    fill: {
-        opacity: [0.2, 1],
-        gradient: {
-            inverseColors: false,
-            shade: 'light',
-            type: "vertical",
-            opacityFrom: 1,
-            opacityTo: 1,
-            stops: [0, 100, 100, 100]
-        }
-    },
-    labels: ['01/01/2003', '02/01/2003', '03/01/2003', '04/01/2003', '05/01/2003', '06/01/2003', '07/01/2003', '08/01/2003', '09/01/2003', '10/01/2003', '11/01/2003'],
-    markers: {
-        size: 0
-    },
-    xaxis: {
-        type: 'datetime'
-    },
-    yaxis: {
-        min: 0
-    },
-    tooltip: {
-        shared: true,
-        intersect: false,
-        y: {
-            formatter: function(y) {
-                if (typeof y !== "undefined") {
-                    return y.toFixed(0) + " views";
-                }
-                return y;
 
-            }
-        }
-    },
-    legend: {
-        labels: {
-            useSeriesColors: true
-        },
-        markers: {
-            customHTML: [
-                function() {
-                    return ''
-                },
-                function() {
-                    return ''
-                },
-                function() {
-                    return ''
-                }
-            ]
-        }
-    }
-};
-
-if(jQuery('#chart-5').length) {
-    var chart = new ApexCharts(
-        document.querySelector("#chart-5"),
-        options
-    );
-
-    chart.render();
-}
 
 
 /*--------------Chart 6----------------*/
@@ -761,91 +670,7 @@ if(jQuery('#chart-10').length) {
 }
 
 
-/*----------------- Chart-11 ----------------*/
-var chart11 = {
-    chart: {
-        height: 407,
-        type: 'line',
-        zoom: {
-            enabled: false
-        },
-        toolbar:{
-            show:false
-        },
-    },
-    dataLabels: {
-        enabled: false
-    },
-    stroke: {
-        width: [5, 7, 5],
-        curve: 'straight',
-        dashArray: [0, 8, 5]
-    },
-    series: [{
-        name: "Session Duration",
-        data: [45, 52, 38, 24, 33, 26, 21, 20, 6, 8, 15, 10]
-    },
-        {
-            name: "Page Views",
-            data: [35, 41, 62, 42, 13, 18, 29, 37, 36, 51, 32, 35]
-        },
-        {
-            name: 'Total Visits',
-            data: [87, 57, 74, 99, 75, 38, 62, 47, 82, 56, 45, 47]
-        }
-    ],
-    legend: {
-        show:false
-    },
-    markers: {
-        size: 0,
 
-        hover: {
-            sizeOffset: 6
-        }
-    },
-    xaxis: {
-        categories: ['01 Jan', '02 Jan', '03 Jan', '04 Jan', '05 Jan', '06 Jan', '07 Jan', '08 Jan', '09 Jan',
-            '10 Jan', '11 Jan', '12 Jan'
-        ]
-    },
-    yaxis:{
-        labels:{
-            show:false
-        }
-    },
-    tooltip: {
-        y: [{
-            title: {
-                formatter: function (val) {
-                    return val + " (mins)"
-                }
-            }
-        }, {
-            title: {
-                formatter: function (val) {
-                    return val + " per session"
-                }
-            }
-        }, {
-            title: {
-                formatter: function (val) {
-                    return val;
-                }
-            }
-        }]
-    },
-    grid: {
-        borderColor: '#f1f1f1',
-    }
-}
-if(jQuery('#chart-11').length) {
-    var chart_3 = new ApexCharts(
-        document.querySelector("#chart-11"),
-        chart11
-    );
-    chart_3.render();
-}
 
 
 /*--------------Chart 12----------------*/
@@ -1277,34 +1102,7 @@ if(jQuery('#Dash1MultiBarChart').length) {
 /*--------------Chart 18----------------*/
 
 
-var option18 = {
-    chart: {
-        height: 235,
-        type: 'donut',
-    },
-    plotOptions: {
-        pie: {
-            donut: {
-                size: '55%'
-            }
-        }
-    },
-    series: [44, 55, 41],
-    colors: ['#00ca00','#e64141' ,'#0084ff'],
-    labels:['Server1','Server2','Server3'],
-    legend: {
-        position: 'bottom'
-    }
-};
 
-if(jQuery('#Dash1DonetChart').length) {
-    var chart18 = new ApexCharts(
-        document.querySelector("#Dash1DonetChart"),
-        option18
-    );
-
-    chart18.render();
-}
 
 
 var option19 =  {
