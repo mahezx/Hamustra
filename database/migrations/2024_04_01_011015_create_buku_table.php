@@ -17,7 +17,7 @@ return new class extends Migration
             $table->string('penulis');
             $table->string('penerbit');
             $table->integer('tahun_terbit');
-            $table->integer('keterangan_lainnya')->nullable();
+            $table->mediumText('deskripsi_buku');
             $table->boolean('is_enable')->default(true);
             $table->timestamps();
             $table->softDeletes();

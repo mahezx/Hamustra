@@ -5,11 +5,11 @@ namespace App\Models;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 
-class KategoriBuku_Relasi extends Model
+class KategoriBukuRelasi extends Model
 {
     use HasFactory;
     protected $guarded = ['id'];
-    protected $table = 'kategoriBuku_relasi';
+    protected $table = 'kategoribuku_relasi';
 
     public function buku()
     {

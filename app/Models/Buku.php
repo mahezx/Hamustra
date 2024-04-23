@@ -21,7 +21,7 @@ class Buku extends Model
 
     public function ulasanBuku()
     {
-        return $this->hasOne(UlasanBuku::class);
+        return $this->hasMany(UlasanBuku::class);
     }
 
     public function peminjaman()
@@ -29,13 +29,13 @@ class Buku extends Model
         return $this->hasMany(Peminjaman::class);
     }
 
-    public function kategoriBukuRelasi()
+    public function kategoriBuku_Relasi()
     {
-        return $this->hasMany(KategoriBukuRelasi::class);
+        return $this->hasMany(KategoriBukuRelasi::class, 'buku_id');
     }
 
     public function kategoriBuku()
     {
-        return $this->belongsToMany(KategoriBuku::class, 'kategoriBuku_relasi', 'buku_id', 'kategori_id');
+        return $this->belongsToMany(KategoriBuku::class, 'kategoriBuku_Relasi', 'buku_id', 'kategori_id');
     }
 }
