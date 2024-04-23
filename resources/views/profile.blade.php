@@ -59,10 +59,7 @@
                                                     <a class="nav-link active" data-toggle="pill"
                                                         href="#profile-profile">profile</a>
                                                 </li>
-                                                <li>
-                                                    <a class="nav-link" data-toggle="pill"
-                                                        href="#profile-activity">Activity</a>
-                                                </li>
+                                  
                                             </ul>
                                         </div>
                                     </div>
