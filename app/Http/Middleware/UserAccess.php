@@ -13,11 +13,16 @@ class UserAccess
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next, $role): Response
-    {
-        if(auth()->user()->roles->role == $role){
-            return $next($request);
-        }
-        return response()->json(['Anda tidak memiliki akses untuk halaman ini']);
+    public function handle(Request $request, Closure $next, ...$roles): Response
+{
+    // Check if the user's role matches any of the specified roles
+    if (in_array(auth()->user()->roles->role, $roles)) {
+        return $next($request);
     }
+
+    // If the user's role does not match any of the specified roles, return a response indicating access denied
+    return response()->json(['Anda tidak memiliki akses untuk halaman ini']);
+}
+
+
 }

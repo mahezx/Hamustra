@@ -78,4 +78,8 @@ class User extends Authenticatable
         return $this->hasMany(Peminjaman::class);
     }
 
+    public function denda()
+    {
+        return $this->hasMany(Denda::class);
+    }
 }

@@ -34,6 +34,9 @@ class LoginController extends Controller
                 if (!$user->is_enable) {
                     Auth::logout();
                     return redirect()->back()->with('error', 'Anda tidak memiliki akses untuk masuk ke dashboard!');
+                }elseif($user->roles->role == 'member'){
+                    Auth::logout();
+                    return redirect()->back()->with('error', 'Anda tidak memiliki akses untuk masuk ke dashboard!');
                 }
                 return redirect('home')->with('success', 'Berhasil login, welcome ' . $user->username . '!');
             } else {

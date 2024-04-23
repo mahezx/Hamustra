@@ -4,9 +4,13 @@ namespace App\Http\Controllers;
 
 use App\Models\Role;
 use App\Models\User;
+use App\Models\Peminjaman;
 use Illuminate\Http\Request;
+use App\Exports\MemberExport;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
+use Maatwebsite\Excel\Facades\Excel;
 
 class MemberController extends Controller
 {
@@ -25,7 +29,9 @@ class MemberController extends Controller
     public function show(string $id)
     {
         $user = User::with('roles')->find($id);
-        return view('user.member.detail', compact('user'));
+        $peminjaman = Peminjaman::with('buku')->where('user_id', $id)->where('status_peminjaman', 'returned')->take(5)
+        ->get();;
+        return view('user.member.detail', compact('user', 'peminjaman'));
     }
 
     /**
@@ -111,14 +117,17 @@ class MemberController extends Controller
             return back()->withInput()->with(['error' => "Terjadi error ketika memproses perintahmu. Tolong coba lagi."]);
         }
     }
-    
 
-    public function change_status(string $id)
+    public function change_status($id)
     {
         DB::beginTransaction();
         try {
             $user = User::findOrFail($id);
             $role = Role::where('user_id',$user->id)->first();
+
+            if($user->id == Auth::user->id){
+                return back()->with(['error' => "Tidak bisa menonaktifkan dirimu sendiri!"]);
+            }
 
             $user->is_enable = $user->is_enable ? false : true;
             $user->save();
@@ -127,13 +136,20 @@ class MemberController extends Controller
             $role->save();
 
             DB::commit();
-            return redirect()->route('user.member')->with(['success' => "Status user berhasil diganti"]);
+            return response()->json(['message' => 'Status user berhasil diubah!'], 200);
         } catch (\Exception $e) {
             DB::rollBack();
             \Log::error('An error occurred: ' . $e->getMessage());
             \Log::error('File: ' . $e->getFile());
             \Log::error('Line: ' . $e->getLine());
-            return back()->with(['error' => "Terjadi error ketika memproses perintahmu. Tolong coba lagi."]);
+            return response()->json(['message' => 'Gagal mengubah status user', 'error' => $e->getMessage()], 500);
         }
+        
     }
+
+    public function exportMember()
+    {
+        return Excel::download(new MemberExport(), 'Data-Member.xlsx');
+    }
+    
 }

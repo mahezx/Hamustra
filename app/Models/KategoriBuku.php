@@ -2,22 +2,23 @@
 
 namespace App\Models;
 
-use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\SoftDeletes;
+use Illuminate\Database\Eloquent\Factories\HasFactory;
 
 class KategoriBuku extends Model
 {
-    use HasFactory;
+    use HasFactory, SoftDeletes;
     protected $guarded = ['id'];
     protected $table = 'kategori_buku';
 
-    public function kategoriBukuRelasi()
+    public function kategoriBuku_Relasi()
     {
-        return $this->hasMany(KategoriBuku_Relasi::class);
+        return $this->hasMany(KategoriBukuRelasi::class, 'kategori_id');
     }
 
     public function buku()
     {
-        return $this->belongsToMany(Buku::class, 'kategoriBuku_relasi', 'kategori_id', 'buku_id');
+        return $this->belongsToMany(Buku::class, 'kategoriBuku_Relasi', 'kategori_id', 'buku_id');
     }
 }
