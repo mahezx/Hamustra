@@ -12,7 +12,8 @@ class Kernel extends ConsoleKernel
      */
     protected function schedule(Schedule $schedule): void
     {
-        // $schedule->command('inspire')->hourly();
+        $schedule->command('peminjaman:auto-late-peminjaman-command')->dailyAt('16:23')->timezone('Asia/Jakarta');
+        $schedule->command('peminjaman:auto-rejected-peminjaman-command')->dailyAt('16:23')->timezone('Asia/Jakarta');
     }
 
     /**
