@@ -135,64 +135,22 @@
                                     <div class="iq-card iq-card-block iq-card-stretch iq-card-height">
                                         <div class="iq-card-header d-flex justify-content-between">
                                             <div class="iq-header-title">
-                                                <h4 class="card-title">Activity timeline</h4>
-                                            </div>
-                                            <div class="iq-card-header-toolbar d-flex align-items-center">
-                                                <div class="dropdown">
-                                                    <span class="dropdown-toggle text-primary" id="dropdownMenuButton5"
-                                                        data-toggle="dropdown">
-                                                        View All
-                                                    </span>
-                                                    <div class="dropdown-menu dropdown-menu-right p-0">
-                                                        <a class="dropdown-item" href="#"><i
-                                                                class="ri-file-excel-2-fill mr-2"></i>Export</a>
-
-                                                    </div>
-                                                </div>
+                                                <h4 class="card-title">Riwayat Peminjaman</h4>
                                             </div>
                                         </div>
                                         <div class="iq-card-body">
                                             <ul class="iq-timeline">
+                                                @foreach($peminjaman as $item)
                                                 <li>
                                                     <div class="timeline-dots"></div>
-                                                    <h6 class="float-left mb-1">Meminjamkan Buku kepada ``nama orang``</h6>
-                                                    <small class="float-right mt-1">24 Maret 2024</small>
+                                                    <h6 class="float-left mb-1">Melakukan peminjaman buku pada tanggal {{$item->tanggal_peminjaman}} </h6>
+                                                    <small class="float-right mt-1">{{ \Carbon\Carbon::parse($item->created_at)->locale('id')->translatedFormat('d F Y') }}</small>
                                                     <div class="d-inline-block w-100">
-                                                        <p>``nama bukunya`` - `` karya siapa ``</p>
+                                                        <p>{{$item->buku->judul}} - {{$item->buku->penulis}}</p>
                                                     </div>
                                                 </li>
-                                                <li>
-                                                    <div class="timeline-dots"></div>
-                                                    <h6 class="float-left mb-1">Meminjamkan Buku kepada ``nama orang``</h6>
-                                                    <small class="float-right mt-1">24 Maret 2024</small>
-                                                    <div class="d-inline-block w-100">
-                                                        <p>``nama bukunya`` - `` karya siapa ``</p>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="timeline-dots"></div>
-                                                    <h6 class="float-left mb-1">Meminjamkan Buku kepada ``nama orang``</h6>
-                                                    <small class="float-right mt-1">24 Maret 2024</small>
-                                                    <div class="d-inline-block w-100">
-                                                        <p>``nama bukunya`` - `` karya siapa ``</p>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="timeline-dots"></div>
-                                                    <h6 class="float-left mb-1">Meminjamkan Buku kepada ``nama orang``</h6>
-                                                    <small class="float-right mt-1">24 Maret 2024</small>
-                                                    <div class="d-inline-block w-100">
-                                                        <p>``nama bukunya`` - `` karya siapa ``</p>
-                                                    </div>
-                                                </li>
-                                                <li>
-                                                    <div class="timeline-dots"></div>
-                                                    <h6 class="float-left mb-1">Meminjamkan Buku kepada ``nama orang``</h6>
-                                                    <small class="float-right mt-1">24 Maret 2024</small>
-                                                    <div class="d-inline-block w-100">
-                                                        <p>``nama bukunya`` - `` karya siapa ``</p>
-                                                    </div>
-                                                </li>
+                                                @endforeach
+                                                
                                             </ul>
                                         </div>
                                     </div>

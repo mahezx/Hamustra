@@ -4,6 +4,7 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+  <meta http-equiv="Content-Security-Policy" content="upgrade-insecure-requests">
   <link rel="apple-touch-icon" sizes="76x76" href="{{ asset('assets3/img/apple-icon.png') }}">
   <link rel="shortcut icon" href="{{ asset('assets2/images/favicon.ico') }}" />
   <title>Hamustra - Dashboard Perpustakaan Digital</title>
@@ -142,7 +143,6 @@
                     <div class="mb-3">
                       <input type="password" class="form-control form-control-lg" name="password" placeholder="Password" aria-label="Password" style="font-family: Poppins, sans-serif;" required>
                     </div>
-                        <a href="#" style="font-family: Poppins, sans-serif;">Forgot password?</a>
                     <div class="text-center">
                         <button type="submit" class="btn btn-lg btn-primary btn-lg w-100 mt-4 mb-0" style="font-family: Poppins, sans-serif; transition: all 0.3s ease; background-color: #007bff; border-color: #007bff;" onmouseover="this.style.backgroundColor='#0056b3'; this.style.borderColor='#0056b3';" onmouseout="this.style.backgroundColor='#007bff'; this.style.borderColor='#007bff';">Sign in</button>
                     </div>

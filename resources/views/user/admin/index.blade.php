@@ -17,9 +17,6 @@
                             </div>
                             <div class="user-list-files d-flex float-right">
                                 <a href="{{ route('user.admin.create') }}">Add +</a>
-                                <a href="javascript:void();" class="chat-icon-phone">
-                                    <i class="ri-file-excel-2-line"></i>
-                                </a>
                             </div>
                         </div>
                         <div class="iq-card-body">
@@ -28,14 +25,14 @@
                                 aria-describedby="user-list-page-info" style="width:100%">
                                 <thead>
                                     <tr>
-                                        <th>No</th>
+                                        <th class="text-left">No</th>
                                         <th>Nama Lengkap</th>
                                         <th>Username</th>
-                                        <th class="text-center">Nomor Telepon</th>
+                                        <th>Nomor Telepon</th>
                                         <th>Role</th>
-                                        <th class="text-center">Status</th>
-                                        <th class="text-center">Created At</th>
-                                        <th class="text-center">Action</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -91,11 +88,12 @@
     <!-- Page Content - END -->
 
     <script>
-        $(document).ready(function() {
+           $(document).ready(function() {
             // Initialize DataTable
             var table = $('#user-list-table').DataTable();
             $('#dt-search-0').addClass('form-control-nya');
-            $('.form-control').removeClass('form-control');
+            $('.dt-length .form-control').removeClass('form-control');
+            $('.dt-search .form-control').removeClass('form-control');
             $('.form-control-sm').removeClass('form-control-sm');
             $('#row justify-content-between ').addClass('align-items-center');
             $('#user-list-table_info').addClass('pt-0');

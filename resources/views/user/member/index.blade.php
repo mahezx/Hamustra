@@ -16,7 +16,7 @@
                                 <h4 class="card-title">Data Member</h4>
                             </div>
                             <div class="user-list-files d-flex float-right">
-                                <a href="javascript:void();" class="chat-icon-phone">
+                                <a href="{{route('user.export_member')}}" class="chat-icon-phone">
                                     <i class="ri-file-excel-2-line"></i>
                                 </a>
                             </div>
@@ -27,14 +27,14 @@
                                 aria-describedby="user-list-page-info" style="width:100%">
                                 <thead>
                                     <tr>
-                                        <th>No</th>
+                                        <th class="text-left">No</th>
                                         <th>Nama Lengkap</th>
                                         <th>Username</th>
-                                        <th class="text-center">Nomor Telepon</th>
+                                        <th class="text-left">Nomor Telepon</th>
                                         <th>Role</th>
-                                        <th class="text-center">Status</th>
-                                        <th class="text-center">Created At</th>
-                                        <th class="text-center">Action</th>
+                                        <th>Status</th>
+                                        <th>Created At</th>
+                                        <th>Action</th>
                                     </tr>
                                 </thead>
                                 <tbody>
@@ -71,8 +71,8 @@
                                                         onclick="confirmDelete('{{ route('user.member.delete', $item->id) }}')"><i
                                                             class="ri-delete-bin-line"></i></a>
                                                     <a data-toggle="tooltip" data-placement="top" title=""
-                                                        data-original-title="Disable"
-                                                        href="#" onclick="confirmAction('{{ route('user.member.status', $item->id) }}')" class="status-btn"><i
+                                                        data-original-title="{{$item->is_enable == true ? 'Disable' : 'Enable'}}"
+                                                        href="#" data-status-url="/user/member/change_status/{{$item->id}}" data-is-active="{{$item->is_enable}}" class="status-btn"><i
                                                             class="ri-lock-line" class="status-btn"></i></a>
                                                 </div>
                                             </td>
@@ -90,11 +90,12 @@
     <!-- Page Content - END -->
 
     <script>
-        $(document).ready(function() {
+           $(document).ready(function() {
             // Initialize DataTable
             var table = $('#user-list-table').DataTable();
             $('#dt-search-0').addClass('form-control-nya');
-            $('.form-control').removeClass('form-control');
+            $('.dt-length .form-control').removeClass('form-control');
+            $('.dt-search .form-control').removeClass('form-control');
             $('.form-control-sm').removeClass('form-control-sm');
             $('#row justify-content-between ').addClass('align-items-center');
             $('#user-list-table_info').addClass('pt-0');
@@ -129,7 +130,6 @@
                             });
                         })
                         .catch(error => {
-                            // Handle error
                             console.error('There was a problem with the fetch operation:', error);
                             Swal.fire({
                                 title: "Error",
@@ -141,51 +141,73 @@
             });
         }
 
-        function confirmAction(route) {
-    Swal.fire({
-        title: "Apakah kamu yakin?",
-        text: "Untuk mengaktifkan/menonaktifkan akun tersebut?",
-        icon: "warning",
-        showCancelButton: true,
-        confirmButtonColor: "#3085d6",
-        cancelButtonColor: "#d33",
-        confirmButtonText: "Yes!"
-    }).then((result) => {
-        if (result.isConfirmed) {
-            // Send AJAX request
-            fetch(route, {
-                method: 'PUT',
-                headers: {
-                    'X-CSRF-TOKEN': '{{ csrf_token() }}',
-                    'Content-Type': 'application/json'
-                },
-            })
-            .then(response => {
-                if (response.ok) {
-               
-                        window.location.reload();
+        $(document).ready(function () {
+				$(document).on('click','.status-btn', async function (e) {
+					e.preventDefault(); 
 
-                } else {
-                    // Error message
-                    Swal.fire({
-                        title: "Error!",
-                        text: "Something went wrong.",
-                        icon: "error"
-                    });
-                }
-            })
-            .catch(error => {
-                console.error('Error:', error);
-                // Error message
-                Swal.fire({
-                    title: "Error!",
-                    text: "Something went wrong.",
-                    icon: "error"
-                });
-            });
-        }
-    });
-}
+					var statusUrl = $(this).data('status-url');
+					var isActive = $(this).data('is-active');
+					var confirmationMessage = isActive == 1 ? 'Apakah kamu yakin untuk menonaktifkan akun ini?' : 'Apakah kamu yakin untuk mengaktifkan akun ini?';
+
+					try {
+						const editStatus = await new Promise((resolve, reject) => { 
+							Swal.fire({
+								title: 'Confirmation',
+								text: confirmationMessage,
+								icon: 'warning',
+								showCancelButton: true,
+								confirmButtonColor: '#3085d6',
+								cancelButtonColor: '#d33',
+								confirmButtonText: 'Yes, proceed!'
+							}).then((result) => {
+								if (result.isConfirmed) {
+									$.ajax({
+										url: statusUrl,
+										type: 'POST',
+										headers: {
+                                            'X-CSRF-TOKEN': '{{ csrf_token() }}',
+                                           'Content-Type': 'application/json'
+										},
+										success: function (response) {
+											
+											Swal.fire({
+												title: 'Success!',
+												text: 'Account status has been updated.',
+												icon: 'success',
+												showConfirmButton: false,
+												timer: 1500
+											}).then(() => {
+												location.reload();
+											});
+										},
+										error: function (xhr, status, error) {
+				
+											Swal.fire({
+												title: 'Error!',
+												text: 'An error occurred while updating account status.',
+												icon: 'error',
+												confirmButtonText: 'OK'
+											});
+										},
+									});
+								}
+							});
+						});
+					} catch (error) {
+						console.error('Error update:', error);
+						Swal.fire({
+							icon: 'Error!',
+							title: 'An error occurred while updating account status.',
+							text: 'Error Update:' + error,
+							customClass: {
+								confirmButton: 'btn btn-primary'
+							}
+						});
+					}
+				});
+			});
+
+        
 
     </script>
 @endsection
